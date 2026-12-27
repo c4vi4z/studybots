@@ -34,7 +34,9 @@ Geniet ervan! :)
 
 **NL:** 
 ga ik dit echt uitleggen? oh well, kort samengevat;
-git clone https://github.com/c4vi4z/studybots && cd studybots && chmod +x install.sh && ./install.sh
+
+`git clone https://github.com/c4vi4z/studybots && cd studybots && chmod +x install.sh && ./install.sh`
+
 
 ###  Source
 
