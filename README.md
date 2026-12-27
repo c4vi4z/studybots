@@ -1,4 +1,7 @@
 # studybots
+
+<img width="1280" height="640" alt="banner" src="https://github.com/user-attachments/assets/b2efb11a-f01b-452a-87e3-d5cd658c7faa" />
+
 Al cava's beste bots voor huiswerk in elkaar flatsen, in één programma!
 
 | With great power, comes great responsibility.
