@@ -8,15 +8,19 @@ All of cava's finest study bots, all in one place.
 ## FAQ:
 
 Q: Wat is het verschil tussen dit en MemoryBot?
+
 A: Er is veel veranderd, zoals veel fixes, en wat prettigere features. Ook hebben wij meer apps toegevoegd, allemaal in deze hub app.
 
 Q: Waarom zou ik dit willen gebruiken i.p.v. MemoryBot?
+
 A: Wij stoppen met MemoryBot (pastastrainer) updaten in de originele repository. Verschillende projecten in verschillende plekken hebben was slecht om aan te werken, en we kunnen nu veel meer doen en toevoegen!
 
 Q: Waarom doen jullie dit?
+
 A: Shits & giggles.
 
 Q: Het lukt mij niet om het te installeren!
+
 A: github is not for the weak
 
 ## Installation:
