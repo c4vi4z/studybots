@@ -2,7 +2,7 @@
 import io, json, os, re, ssl, sys, urllib.request, webbrowser, zipfile
 from tkinter import messagebox
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 REPO = "c4vi4z/studybots"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
