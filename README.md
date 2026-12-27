@@ -1,10 +1,11 @@
 # studybots
 All of cava's finest study bots, all in one place.
 
-Installation:
+## Installation:
 
-**Windows**
-NL: Ga naar de _laatste_ release tag op GitHub, en download de .exe
+### Windows
+**NL:** 
+Ga naar de _laatste_ release tag op GitHub, en download de .exe
 (https://github.com/c4vi4z/studybots/releases)
 
 Open de gedownloade .exe. Er is een kans dat je een pop-up van Microsoft SmartScreen krijgt, druk dan op "Meer info" en "Voer toch uit".
@@ -13,9 +14,9 @@ Je kunt nu gewoon door de installatie heen klikken (op "Volgende" dus) tot je kl
 Open nu Study Bots vanuit het Start Menu, en volg de instructies op het scherm.
 Veel plezier! :)
 
-macOS
+### macOS
 
-NL: 
+**NL:** 
 Druk eerst linksboven op het Apple logo, en druk op "Over deze Mac"
 Als er een M-series chip staat, download de arm64.dmg
 Als er een Intel chip staat, download de x86_64.dmg
@@ -29,11 +30,13 @@ Als het goed is, opent de Installatie Wizard opnieuw. Sleep Study Bots naar de A
 Geniet ervan! :)
 
 
-Linux
+### Linux
 
-NL: ga ik dit echt uitleggen? oh well, kort samengevat;
+**NL:** 
+ga ik dit echt uitleggen? oh well, kort samengevat;
 git clone https://github.com/c4vi4z/studybots && cd studybots && chmod +x install.sh && ./install.sh
 
-Source
+###  Source
 
-NL: veel plezier (het is python, niet erg lastig afaik, venv is gewoon kut)
+**NL:** 
+veel plezier (het is python, niet erg lastig afaik, venv is gewoon kut)
