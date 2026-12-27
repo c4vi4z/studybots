@@ -245,6 +245,8 @@ class App:
 
         ttk.Button(box, text="Lijst maken van pagina", command=self.make_list).grid(row=4, column=0, sticky="w", padx=6, pady=(0, 6))
 
+        ttk.Button(box, text="Alles van pagina ophalen", command=self.fetch_all).grid(row=5, column=0, sticky="w", padx=6, pady=(0, 6))
+
         opt = ttk.Frame(r)
         opt.pack(fill="x", **pad)
         ttk.Label(opt, text="Begin bij kaart nr (1 = bovenste):").pack(side="left")
@@ -412,6 +414,66 @@ class App:
         self.log(str(count) + " woorden opgeslagen in " + path)
         self.refresh_lists()
 
+    def pick_groups(self, names):
+        """Ask which dropdowns to fetch."""
+        window = tk.Toplevel(self.root)
+        window.title("Memory Bot")
+        picks = [tk.BooleanVar(value=True) for _ in names]
+        for name, var in zip(names, picks):
+            ttk.Checkbutton(window, text=name, variable=var).pack(anchor="w", padx=20, pady=4)
+        chosen = []
+
+        def done():
+            chosen.extend(i for i, var in enumerate(picks) if var.get())
+            window.destroy()
+
+        ttk.Button(window, text="Ophalen", command=done).pack(pady=10)
+        window.wait_visibility()
+        window.grab_set()
+        window.wait_window()
+        return chosen
+
+    def fetch_all(self):
+        self.log("ophalen: knop ingedrukt")
+        if self.worker and self.worker.is_alive():
+            self.log("ophalen: de bot is nog bezig, klik eerst op Stop")
+            return
+        if not bot_mod.alive():
+            messagebox.showinfo("Memory Bot", "klik eerst 'Open Chrome', log in en ga naar de lessen.")
+            return
+        try:
+            names = bot_mod.page_groups()
+        except Exception as e:
+            self.log("fout: " + str(e).split("\n")[0])
+            return
+        self.log("ophalen: " + str(len(names)) + " uitklapmenu's gevonden")
+        chosen = self.pick_groups(names) if names else None
+        if chosen == []:
+            return
+        self.stop.clear()
+        self.set_running(True)
+        self.status.set("bezig...")
+
+        def job():
+            try:
+                self.q.put(("fetched", bot_mod.fetch_collection(chosen)))
+                self.q.put(("status", "klaar"))
+            except Exception as e:
+                self.log("fout: " + (str(e).split("\n")[0] or type(e).__name__))
+                bot_mod.file_log(traceback.format_exc())
+                self.q.put(("status", "gestopt"))
+            self.q.put(("idle",))
+
+        self.worker = threading.Thread(target=job, daemon=True)
+        self.worker.start()
+
+    def queue_fetched(self, files):
+        self.refresh_lists()
+        if files:
+            self.order.delete(0, "end")
+            for name in files:
+                self.order.insert("end", name)
+
     def refresh_lists(self):
         self.avail.delete(0, "end")
         files = []
@@ -514,7 +576,9 @@ class App:
         try:
             while True:
                 msg = self.q.get_nowait()
-                if msg[0] == "log":
+                if msg[0] == "fetched":
+                    self.queue_fetched(msg[1])
+                elif msg[0] == "log":
                     self.logbox.configure(state="normal")
                     self.logbox.insert("end", msg[1] + "\n")
                     self.logbox.see("end")

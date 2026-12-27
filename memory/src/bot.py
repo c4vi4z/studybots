@@ -313,7 +313,7 @@ def load_list(path):
     out = {}
     with open(path, encoding="utf-8") as f:
         for line in f:
-            if "=" in line:
+            if "=" in line and not line.startswith("#"):
                 cue, ans = line.rsplit("=", 1)
                 out[norm(cue)] = ans.strip()
     return out
@@ -374,6 +374,119 @@ def find_lists():
     return sorted(found, key=natural)
 
 
+# ---- fetch every list of a collection ----
+CARDS_JS = """
+const shown = e => e.getClientRects().length > 0;
+const groups = [...document.querySelectorAll('ion-accordion')].filter(shown);
+const clean = t => t.replace(/\\s+/g, ' ').trim();
+const names = groups.map(g => clean((g.querySelector('.grouping-header') || g).textContent)
+  .replace(/\\s*\\d+\\s*\\/\\s*\\d+.*$/, ''));
+let scope = document;
+if (arguments[0] !== null) {
+  scope = groups[arguments[0]];
+  if (!scope) return [names, []];
+  if (scope.classList.contains('accordion-collapsed')) scope.querySelector('ion-item[slot="header"]').click();
+}
+const cards = [...scope.querySelectorAll('h2[id^="description-title-"]')];
+return [names, cards.filter(h => arguments[0] !== null || shown(h)).map(h => [h.id, clean(h.textContent)])];
+"""
+
+
+def page_groups():
+    """Titles of the dropdowns on the open page; empty if there are none."""
+    return driver.execute_script(CARDS_JS, None)[0]
+
+
+def cards_in(group, wanted=999):
+    """The lesson cards on the page, or inside one dropdown. Waits until they are there."""
+    end, count, cards = time.time() + 20, -1, []
+    while time.time() < end:
+        check()
+        if group is None:
+            get_card(wanted, timeout=10)  # scrolls until enough cards have loaded
+            cards = visible_cards()
+        else:
+            box = [e for e in driver.find_elements(By.CSS_SELECTOR, "ion-accordion") if e.is_displayed()][group]
+            if "accordion-collapsed" in (box.get_attribute("class") or ""):
+                click(box.find_element(By.CSS_SELECTOR, "ion-item[slot='header']"))
+                pause(1)
+            cards = box.find_elements(*LESSON_CARD) or box.find_elements(*CARD_INNER)
+        if cards and (len(cards) > wanted or len(cards) == count):
+            break
+        count = len(cards)
+        pause(1)
+    return cards
+
+
+def read_rows():
+    """The words of the open list. They sometimes stay empty until a refresh."""
+    for attempt in range(4):
+        end = time.time() + 10
+        while time.time() < end:
+            unit, lesson, rows = driver.execute_script(PAGE_LIST_JS)
+            if rows:
+                pause(1)
+                return driver.execute_script(PAGE_LIST_JS)[2]
+            pause(0.5)
+        if attempt < 3:
+            log("woorden laden niet, pagina verversen")
+            driver.refresh()
+    return []
+
+
+def safe_name(text):
+    return re.sub(r'[\\/:*?"<>|]+', "-", text).strip(" .") or "lijst"
+
+
+def fetch_collection(chosen):
+    """Save every list (of the chosen dropdowns, or the whole page) and return the files."""
+    home = driver.current_url
+    names = page_groups()
+    title = safe_name(driver.execute_script(PAGE_LIST_JS)[1] or "collectie")
+    saved = []
+    for group in (chosen if chosen is not None else [None]):
+        folder = os.path.join("auto", title, safe_name(names[group])) if group is not None else os.path.join("auto", title)
+        cards = cards_in(group)
+        log("ophalen: " + str(len(cards)) + " kaarten op " + home)
+        if not cards:
+            counts = driver.execute_script("return ['app-lesson-card','ion-card','h2','h2[id]','iframe']"
+                                           ".map(s => s + ': ' + document.querySelectorAll(s).length).join(', ')")
+            log("ophalen: niets gevonden. " + counts)
+        for number in range(1, len(cards) + 1):
+            check()
+            if driver.current_url != home:
+                driver.get(home)
+                pause(1)
+            found = cards_in(group, number - 1)
+            if len(found) < number:
+                log("kaart " + str(number) + " niet gevonden")
+                continue
+            card = found[number - 1]
+            name = card_title(card)
+            log("open " + str(number) + "/" + str(len(cards)) + ": " + name)
+            try:
+                target = card.find_element(*CARD_INNER)
+            except NoSuchElementException:
+                target = card
+            driver.execute_script("arguments[0].scrollIntoView({block:'center'});", target)
+            click(target)
+            pause(1.5)
+            url = driver.current_url
+            rows = read_rows() if url != home and "practice" not in url else []
+            if not rows:
+                log("overgeslagen, geen woorden: " + name)
+                continue
+            os.makedirs(os.path.join(LISTS_DIR, folder), exist_ok=True)
+            relative = os.path.join(folder, "%02d %s.txt" % (number, safe_name(name)))
+            with open(os.path.join(LISTS_DIR, relative), "w", encoding="utf-8") as f:
+                f.write("# url: " + url + "\n" + "".join(q + " = " + a + "\n" for q, a in rows))
+            saved.append(relative.replace(os.sep, "/"))
+            log(str(number) + "/" + str(len(cards)) + " " + name + ": " + str(len(rows)) + " woorden")
+    driver.get(home)
+    log("ophalen klaar: " + str(len(saved)) + " lijsten")
+    return saved
+
+
 def build_steps(names, start=1):
     steps = []
     for k in range(len(names)):
@@ -382,9 +495,13 @@ def build_steps(names, start=1):
         if name == SKIP:
             log("  kaart " + str(card + 1) + ": overgeslagen")
             continue
-        words = load_list(os.path.join(LISTS_DIR, *name.split("/")))
+        path = os.path.join(LISTS_DIR, *name.split("/"))
+        words = load_list(path)
+        with open(path, encoding="utf-8") as f:
+            first = f.readline()
+        url = first[7:].strip() if first.startswith("# url: ") else None
         label = os.path.splitext(os.path.basename(name))[0]
-        steps.append({"label": label, "card": card, "files": [name], "words": words})
+        steps.append({"label": label, "card": card, "files": [name], "words": words, "url": url})
         log("  kaart " + str(card + 1) + ": " + name + " (" + str(len(words)) + " woorden)")
     return steps
 
@@ -739,6 +856,12 @@ def enter_lesson(step, first):
     if first and in_exercise():
         dbg("al in een oefening, kaart openen overgeslagen")
         return True
+    if step.get("url"):  # fetched lists know their own page
+        driver.get(step["url"])
+        if wait_for_exercise():
+            return True
+        driver.refresh()
+        return wait_for_exercise()
     if not back_to_cards():
         log("geen kaarten gevonden. ga in chrome naar de pagina met de lessenkaarten (open eerst een unit) en klik Start opnieuw")
         dump_debug("geen kaarten na terug klikken")

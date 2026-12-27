@@ -112,7 +112,9 @@ Bewaar als favorieten|Bewaar als favorieten|Save as favourites
 Automatisch inschrijven (op de achtergrond)|Automatisch inschrijven (op de achtergrond)|Enrol automatically (in the background)
 Inloggen voor inschrijven|Inloggen voor inschrijven|Log in to enrol
 Ingelogd|Ingelogd|Logged in
-met liefde gemaakt door cava|met liefde gemaakt door cava|made with love by cava""".splitlines():
+met liefde gemaakt door cava|met liefde gemaakt door cava|made with love by cava
+Alles van pagina ophalen|Alles van pagina ophalen|Fetch everything on page
+Ophalen|Ophalen|Fetch""".splitlines():
     old, nl, en = line.split("|")
     T[old] = T[nl] = T[en] = (nl, en)
 
