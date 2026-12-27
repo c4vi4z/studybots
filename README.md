@@ -3,7 +3,8 @@ All of cava's finest study bots, all in one place.
 
 | With great power, comes great responsibility.
 
--Spiderman
+A suite of tools to minimize homework and prioritize doomscrolling (or panic attacks) in bed. It's like a gift that keeps on giving!
+
 
 ## FAQ:
 
