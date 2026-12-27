@@ -2,6 +2,7 @@
 All of cava's finest study bots, all in one place.
 
 | With great power, comes great responsibility.
+
 -Spiderman
 
 ## FAQ:
