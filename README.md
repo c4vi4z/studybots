@@ -2,6 +2,7 @@
 All of cava's finest study bots, all in one place.
 
 | With great power, comes great responsibility.
+- Spiderman
 
 ## FAQ:
 
@@ -34,7 +35,7 @@ Veel plezier! :)
 
 **NL:** 
 
-**Let op dat jouw laptop de nieuwste versie is _voordat_ je begint met de installatie om gezeik te voorkomen.**
+**Let op dat jouw Mac de _nieuwste_ versie van MacOS heeft voordat je begint met de installatie om gezeik te voorkomen.**
 
 Druk eerst linksboven op het Apple logo, en druk op "Over deze Mac"
 Als er een M-series chip staat, download de arm64.dmg
