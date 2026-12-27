@@ -1,12 +1,25 @@
 # studybots
-All of cava's finest study bots, all in one place.
+Al cava's beste bots voor huiswerk in elkaar flatsen, in één programma!
 
 | With great power, comes great responsibility.
 
-A suite of tools to minimize homework and prioritize doomscrolling (or panic attacks) in bed. It's like a gift that keeps on giving!
+Een pakket aan hulpmiddelen om huiswerk te minimaliseren en doomscrollen (of paniekaanvallen) in bed te prioriteren. Het is een cadeau dat blijft geven!
 
 
 ## FAQ:
+
+Q: Kan ik dit gebruiken op mijn telefoon?
+
+A: Nee.
+
+{---}
+
+Q: Waarom kan ik dit niet gebruiken op mijn telefoon?
+
+A: Er zijn geen Chrome Testing versies voor iOS/Android. Zeik bij Google, niet bij mij!
+
+{---}
+
 
 Q: Wat is het verschil tussen dit en MemoryBot?
 
