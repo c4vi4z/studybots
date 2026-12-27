@@ -230,15 +230,15 @@ class App:
 
         left = ttk.Frame(box)
         left.grid(row=2, column=0, sticky="w", padx=6, pady=4)
-        ttk.Button(left, text="Voeg toe >>", command=self.add).pack(side="left", padx=(0, 4))
-        ttk.Button(left, text="Alles >>", command=self.add_all).pack(side="left", padx=(0, 4))
-        ttk.Button(left, text="Vernieuw", command=self.refresh_click).pack(side="left")
+        ttk.Button(left, width=0, text="Voeg toe >>", command=self.add).pack(side="left", padx=(0, 4))
+        ttk.Button(left, width=0, text="Alles >>", command=self.add_all).pack(side="left", padx=(0, 4))
+        ttk.Button(left, width=0, text="Vernieuw", command=self.refresh_click).pack(side="left")
 
         right = ttk.Frame(box)
         right.grid(row=2, column=1, sticky="w", padx=6, pady=4)
-        ttk.Button(right, text="Omhoog", width=8, command=lambda: self.move(-1)).pack(side="left", padx=(0, 4))
-        ttk.Button(right, text="Omlaag", width=8, command=lambda: self.move(1)).pack(side="left", padx=(0, 4))
-        ttk.Button(right, text="Weg", width=5, command=self.remove).pack(side="left")
+        ttk.Button(right, width=0, text="Omhoog", command=lambda: self.move(-1)).pack(side="left", padx=(0, 4))
+        ttk.Button(right, width=0, text="Omlaag", command=lambda: self.move(1)).pack(side="left", padx=(0, 4))
+        ttk.Button(right, width=0, text="Weg", command=self.remove).pack(side="left")
 
         ttk.Button(box, text="Lijstenmap openen", command=lambda: open_path(bot_mod.LISTS_DIR)).grid(row=3, column=0, sticky="w", padx=6, pady=(0, 6))
         ttk.Button(box, text="Kaart overslaan", command=self.add_skip).grid(row=3, column=1, sticky="w", padx=6, pady=(0, 6))

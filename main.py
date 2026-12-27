@@ -158,7 +158,7 @@ def main():
         return
     root = tk.Tk()
     root.title("Study Bots " + hubupdate.VERSION)
-    root.geometry("600x860")
+    root.geometry("700x860")
     icon = os.path.join(HERE, "icon.png")
     if os.path.exists(icon):
         root.iconphoto(True, tk.PhotoImage(file=icon))
@@ -196,6 +196,17 @@ def main():
                 app.dark.set(dark)
         for app in apps:
             app.apply_theme()
+        style_tabs(dark)
+
+    def style_tabs(dark):
+        bg, tab, active, fg = (("#1e1e1e", "#2d2d2d", "#454545", "#f0f0f0") if dark
+                               else ("#dcdad5", "#bab5ab", "#eeebe7", "#000000"))
+        style = ttk.Style()
+        style.configure("TNotebook", background=bg, bordercolor=active)
+        style.configure("TNotebook.Tab", background=tab, foreground=fg,
+                        bordercolor=active, lightcolor=tab, darkcolor=tab)
+        style.map("TNotebook.Tab", background=[("selected", active), ("active", active)],
+                  foreground=[("selected", fg)], lightcolor=[("selected", active)])
 
     for app in apps:
         app.dark.trace_add("write", lambda *_, a=app: root.after_idle(sync_dark, a))
