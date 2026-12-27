@@ -111,7 +111,8 @@ Automatisch|Automatisch|Automatic
 Bewaar als favorieten|Bewaar als favorieten|Save as favourites
 Automatisch inschrijven (op de achtergrond)|Automatisch inschrijven (op de achtergrond)|Enrol automatically (in the background)
 Inloggen voor inschrijven|Inloggen voor inschrijven|Log in to enrol
-Ingelogd|Ingelogd|Logged in""".splitlines():
+Ingelogd|Ingelogd|Logged in
+met liefde gemaakt door cava|met liefde gemaakt door cava|made with love by cava""".splitlines():
     old, nl, en = line.split("|")
     T[old] = T[nl] = T[en] = (nl, en)
 
@@ -188,6 +189,9 @@ def main():
     bar = ttk.Frame(root)
     bar.pack(fill="x")
     book = ttk.Notebook(root)
+    footer = ttk.Frame(root)
+    footer.pack(side="bottom", fill="x")
+    ttk.Label(footer, text="met liefde gemaakt door cava").pack(side="right", padx=8, pady=2)
     apps, pages = [], []
 
     def switch():
