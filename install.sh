@@ -17,11 +17,12 @@ python3 -c 'import tkinter, venv' 2>/dev/null || {
   echo "Install Python 3 with Tk first (Debian/Ubuntu: sudo apt install python3-tk python3-venv)."
   exit 1
 }
-mkdir -p "$DEST/memory" "$DEST/zeeguu" "$DEST/fluentu" "$(dirname "$BIN")"
+mkdir -p "$DEST/memory" "$DEST/zeeguu" "$DEST/fluentu" "$DEST/kwt" "$(dirname "$BIN")"
 cp "$SRC/main.py" "$SRC/tutorial.py" "$SRC/hubupdate.py" "$SRC/icon.png" "$DEST/"
 cp -R "$SRC/memory/src" "$DEST/memory/"
 cp -R "$SRC/zeeguu/src" "$DEST/zeeguu/"
 cp -R "$SRC/fluentu/src" "$DEST/fluentu/"
+cp -R "$SRC/kwt/src" "$DEST/kwt/"
 python3 -m venv "$DEST/.venv"
 "$DEST/.venv/bin/python" -m pip install --quiet selenium wordfreq
 "$DEST/.venv/bin/python" "$DEST/main.py" --setup

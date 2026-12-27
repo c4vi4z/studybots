@@ -91,7 +91,27 @@ wacht op jou: log in en open een video|Wacht op jou: log in en open een video|Wa
 klik eerst 'Open Chrome', log in en open een video.|Klik eerst op ‘Chrome openen’, log in en open een video.|Click ‘Open Chrome’ first, log in and open a video.
 stop eerst de bot.|Stop eerst de bot.|Stop the bot first.
 Alle geleerde woorden en antwoorden wissen?|Alle geleerde woorden en antwoorden wissen?|Erase all learned words and answers?
-Lijst maken van pagina|Lijst maken van pagina|Make list from page""".splitlines():
+Lijst maken van pagina|Lijst maken van pagina|Make list from page
+1. Koppel Zermelo|1. Koppel Zermelo|1. Link Zermelo
+School (de naam vóór .zportal.nl)|School (de naam vóór .zportal.nl)|School (the name before .zportal.nl)
+Koppelcode|Koppelcode|Link code
+Koppelen|Koppelen|Link
+2. Kies je dagen (3e uur)|2. Kies je dagen (3e uur)|2. Pick your days (3rd period)
+Weken vooruit|Weken vooruit|Weeks ahead
+Opties ophalen|Opties ophalen|Get options
+3. Inschrijven|3. Inschrijven|3. Enrol
+Maandag|Maandag|Monday
+Dinsdag|Dinsdag|Tuesday
+Woensdag|Woensdag|Wednesday
+Donderdag|Donderdag|Thursday
+Vrijdag|Vrijdag|Friday
+Gekoppeld|Gekoppeld|Linked
+Geen keuzes gevonden|Geen keuzes gevonden|No choices found
+Automatisch|Automatisch|Automatic
+Bewaar als favorieten|Bewaar als favorieten|Save as favourites
+Automatisch inschrijven (op de achtergrond)|Automatisch inschrijven (op de achtergrond)|Enrol automatically (in the background)
+Inloggen voor inschrijven|Inloggen voor inschrijven|Log in to enrol
+Ingelogd|Ingelogd|Logged in""".splitlines():
     old, nl, en = line.split("|")
     T[old] = T[nl] = T[en] = (nl, en)
 
@@ -151,6 +171,9 @@ def load(folder):
 
 def main():
     global lang
+    if "--kwt-auto" in sys.argv:
+        load("kwt").auto()
+        return
     if "--setup" in sys.argv:  # download Chrome for all bots
         for folder in ("memory", "zeeguu", "fluentu"):
             load(folder)
@@ -183,7 +206,7 @@ def main():
     ttk.Button(bar, text="Update", command=lambda: hubupdate.check(lang)).pack(side="right", padx=8, pady=6)
     ttk.Button(bar, text="Tutorial", command=start_tutorial).pack(side="right", pady=6)
     book.pack(fill="both", expand=True)
-    for folder, label in (("memory", "MemoryLab"), ("zeeguu", "Zeeguu"), ("fluentu", "FluentU")):
+    for folder, label in (("memory", "MemoryLab"), ("zeeguu", "Zeeguu"), ("fluentu", "FluentU"), ("kwt", "KWT")):
         page = Page(book)
         book.add(page, text=label)
         pages.append(page)

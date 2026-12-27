@@ -14,7 +14,7 @@ img.resize((256, 256) if system == "Windows" else (1024, 1024)).save(icon)
 
 args = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed",
         "--name", NAME, "--icon", icon, "--add-data", "icon.png" + os.pathsep + "."]
-for folder in ("memory/src", "zeeguu/src", "fluentu/src"):
+for folder in ("memory/src", "zeeguu/src", "fluentu/src", "kwt/src"):
     args += ["--add-data", folder + os.pathsep + folder]
 if os.path.isdir("memory/src/lists"):
     args += ["--add-data", "memory/src/lists" + os.pathsep + "lists"]

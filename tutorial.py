@@ -19,7 +19,18 @@ STEPS = [
     (1, "2. Hoe lezen", "Stel hier in hoe er gelezen wordt.", "Set how articles are read here."),
     (1, "3. Start", "Daarna start je hier.", "Then start here."),
     (2, "1. Open Chrome", "FluentU: open Chrome, log in en open een video.", "FluentU: open Chrome, log in and open a video."),
-    (2, "2. Start", "Start de bot. Je bent klaar!", "Start the bot. You are done!"),
+    (2, "2. Start", "Start de bot.", "Start the bot."),
+    (3, "Koppelen", "KWT: vul je school en een nieuwe koppelcode in (Zermelo > Instellingen > Koppel externe applicatie).",
+     "KWT: enter your school and a new link code (Zermelo > Instellingen > Koppel externe applicatie)."),
+    (3, "Opties ophalen", "Haal de opties op en kies per dag een les.", "Get the options and pick a lesson per day."),
+    (3, "Inloggen voor inschrijven", "Log hier één keer in op Zermelo. Dat is nodig om in te schrijven.",
+     "Log in to Zermelo here once. Enrolling needs this."),
+    (3, "3. Inschrijven", "Hiermee schrijf je je meteen in.", "This enrols you right away."),
+    (3, "Bewaar als favorieten", "Wil je dit elke week? Bewaar je keuzes als favorieten.",
+     "Want this every week? Save your picks as favourites."),
+    (3, "Automatisch inschrijven (op de achtergrond)",
+     "Zet dit aan om automatisch ingeschreven te worden. Je computer moet wel aan staan. Je bent klaar!",
+     "Tick this to be enrolled automatically. Your computer must be on. You are done!"),
 ]
 
 
