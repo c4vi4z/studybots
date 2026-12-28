@@ -399,12 +399,14 @@ def page_groups():
 
 def cards_in(group, wanted=999):
     """The lesson cards on the page, or inside one dropdown. Waits until they are there."""
+    log("ophalen: kaarten zoeken")
     end, count, cards = time.time() + 20, -1, []
     while time.time() < end:
         check()
         if group is None:
-            get_card(wanted, timeout=10)  # scrolls until enough cards have loaded
             cards = visible_cards()
+            if cards:  # scroll so that later cards load too
+                driver.execute_script("arguments[0].scrollIntoView({block:'end'});", cards[-1])
         else:
             box = [e for e in driver.find_elements(By.CSS_SELECTOR, "ion-accordion") if e.is_displayed()][group]
             if "accordion-collapsed" in (box.get_attribute("class") or ""):
@@ -445,7 +447,7 @@ def fetch_collection(chosen):
     title = safe_name(driver.execute_script(PAGE_LIST_JS)[1] or "collectie")
     saved = []
     for group in (chosen if chosen is not None else [None]):
-        folder = os.path.join("auto", title, safe_name(names[group])) if group is not None else os.path.join("auto", title)
+        folder = os.path.join(title, safe_name(names[group])) if group is not None else title
         cards = cards_in(group)
         log("ophalen: " + str(len(cards)) + " kaarten op " + home)
         if not cards:
@@ -470,8 +472,13 @@ def fetch_collection(chosen):
                 target = card
             driver.execute_script("arguments[0].scrollIntoView({block:'center'});", target)
             click(target)
-            pause(1.5)
+            pause(2)
+            if driver.current_url == home:
+                log("klik deed niets, nog een keer")
+                driver.execute_script("arguments[0].click();", target)
+                pause(3)
             url = driver.current_url
+            log("pagina: " + url.split("#")[-1])
             rows = read_rows() if url != home and "practice" not in url else []
             if not rows:
                 log("overgeslagen, geen woorden: " + name)
