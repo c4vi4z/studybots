@@ -3,12 +3,14 @@ import os
 import tkinter as tk
 from tkinter import ttk
 
+APPS = ("MemoryLab", "Zeeguu", "FluentU", "KWT")  # same order as the tabs
 DONE = os.path.join(os.path.expanduser("~"), ".studybots_tutorial_done")
 RED = "#e11d2e"
 
 # (tab index, button or box to highlight, Dutch, English)
 STEPS = [
     (0, None, "Welkom! Kies eerst je taal.", "Welcome! First choose your language."),
+    (0, "pick", "Welke apps gebruik je? Kies er minstens één.", "Which apps do you use? Pick at least one."),
     (0, "1. Open Chrome", "MemoryLab: open hier Chrome en log in.", "MemoryLab: open Chrome here and log in."),
     (0, "Voeg toe >>", "Kies links een lijst en voeg die toe. De volgorde rechts is de volgorde van de kaarten.",
      "Pick a list on the left and add it. The order on the right is the order of the cards."),
@@ -29,8 +31,8 @@ STEPS = [
     (3, "Bewaar als favorieten", "Wil je dit elke week? Bewaar je keuzes als favorieten.",
      "Want this every week? Save your picks as favourites."),
     (3, "Automatisch inschrijven (op de achtergrond)",
-     "Zet dit aan om automatisch ingeschreven te worden. Je computer moet wel aan staan. Je bent klaar!",
-     "Tick this to be enrolled automatically. Your computer must be on. You are done!"),
+     "Zet dit aan om automatisch ingeschreven te worden. Je computer moet wel aan staan.",
+     "Tick this to be enrolled automatically. Your computer must be on."),
 ]
 
 
@@ -51,6 +53,8 @@ class Tutorial:
         self.root, self.book, self.pages = root, book, pages
         self.names, self.set_language = names, set_language
         self.step, self.lang, self.marks = 0, 0, []
+        self.steps = STEPS
+        self.picked = [tk.BooleanVar(root, value=False) for _ in APPS]
         # a panel inside the main window: no popup, and the app stays clickable
         self.card = tk.Frame(root, highlightthickness=4, highlightbackground=RED, highlightcolor=RED,
                              bg=ttk.Style().lookup(".", "background") or None)
@@ -67,14 +71,20 @@ class Tutorial:
 
     def next(self):
         self.step += 1
-        if self.step < len(STEPS):
+        if self.step < len(self.steps):
             self.show()
             return
         self.clear()
         self.card.destroy()
-        self.book.select(0)
+        self.book.select(next(i for i, v in enumerate(self.picked) if v.get()))
         with open(DONE, "w") as f:
             f.write("done")
+
+    def pick(self):
+        chosen = {i for i, v in enumerate(self.picked) if v.get()}
+        if chosen:
+            self.steps = STEPS[:2] + [s for s in STEPS[2:] if s[0] in chosen]
+            self.next()
 
     def clear(self):
         for mark in self.marks:
@@ -82,15 +92,29 @@ class Tutorial:
         self.marks = []
 
     def show(self):
-        tab, key, nl, en = STEPS[self.step]
+        tab, key, nl, en = self.steps[self.step]
         self.clear()
         for child in self.row.winfo_children():
             child.destroy()
         self.book.select(tab)
-        self.text.configure(text=f"{self.step + 1}/{len(STEPS)}  " + (nl, en)[self.lang])
+        text = (nl, en)[self.lang]
+        if self.step > 1 and self.step == len(self.steps) - 1:
+            text += (" Je bent klaar!", " You are done!")[self.lang]
+        # the total is only known once the apps are picked
+        count = f"{self.step + 1}/{len(self.steps)}  " if self.step > 1 else ""
+        self.text.configure(text=count + text)
         if key is None:
             ttk.Button(self.row, text="Nederlands", command=lambda: self.choose(0)).pack(side="left", padx=6)
             ttk.Button(self.row, text="English", command=lambda: self.choose(1)).pack(side="left", padx=6)
+        elif key == "pick":
+            button = ttk.Button(self.row, text=("Volgende", "Next")[self.lang], command=self.pick, state="disabled")
+
+            def check():
+                button.configure(state="normal" if any(v.get() for v in self.picked) else "disabled")
+
+            for name, var in zip(APPS, self.picked):
+                ttk.Checkbutton(self.row, text=name, variable=var, command=check).pack(anchor="w")
+            button.pack(pady=(10, 0))
         else:
             button = ttk.Button(self.row, text=("Volgende", "Next")[self.lang], command=self.next, state="disabled")
             button.pack()
@@ -102,7 +126,7 @@ class Tutorial:
         self.root.update_idletasks()
         rx, ry = self.root.winfo_rootx(), self.root.winfo_rooty()
         top = 0.35
-        target = key and find(self.pages[self.step_tab()], self.names(key))
+        target = key and key != "pick" and find(self.pages[self.step_tab()], self.names(key))
         if target:
             x, y = target.winfo_rootx() - rx, target.winfo_rooty() - ry
             w, h = target.winfo_width(), target.winfo_height()
@@ -120,4 +144,4 @@ class Tutorial:
         self.card.lift()
 
     def step_tab(self):
-        return STEPS[min(self.step, len(STEPS) - 1)][0]
+        return self.steps[min(self.step, len(self.steps) - 1)][0]
