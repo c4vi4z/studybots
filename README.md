@@ -19,7 +19,7 @@ A: Nee.
 
 Q: Waarom kan ik dit niet gebruiken op mijn telefoon?
 
-A: Er zijn geen Chrome Testing versies voor iOS/Android. Zeik bij Google, niet bij mij!
+A: Er zijn geen Chrome for Testing versies voor iOS/Android. Zeik bij Google, niet bij mij!
 
 {---}
 
