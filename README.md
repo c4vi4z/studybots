@@ -4,7 +4,8 @@
 
 Al cava's beste bots voor huiswerk in elkaar flatsen, in één programma!
 
-| With great power, comes great responsibility.
+| The first rule of Fight Club is, you do not talk about Fight Club.
+
 
 Een pakket aan hulpmiddelen om huiswerk te minimaliseren en doomscrollen (of paniekaanvallen) in bed te prioriteren. Het is een cadeau dat blijft geven!
 
